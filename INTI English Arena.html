@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>INTI English Arena</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>body{background:#F8FAFC;color:#0f172a;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.c{background:#fff;border-radius:1rem;box-shadow:0 2px 10px #0001;padding:1rem}.b{background:#C8102E;color:#fff;border-radius:.75rem;padding:.6rem 1rem;font-weight:700}.o{border:2px solid #e2e8f0;border-radius:.75rem;padding:.6rem;text-align:left;width:100%;background:#fff}.ok{border-color:#10B981;background:#ecfdf5}.ko{border-color:#C8102E;background:#fef2f2}@keyframes bl{50%{opacity:.2}}@keyframes pp{0%{transform:scale(.2)}70%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes sk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.pop{display:inline-block;animation:pp .25s}.sk{animation:sk .25s}.cl{aspect-ratio:1;border-radius:1rem;background:#fff;border:2px solid #e2e8f0;font-size:2rem;font-weight:800;display:flex;align-items:center;justify-content:center}.dot{animation:bl 1.2s infinite}input,select{border:1px solid #cbd5e1;border-radius:.5rem;padding:.35rem .5rem;background:#fff}</style></head><body><div id="app" class="max-w-3xl mx-auto pb-6"></div><script>
+const FAC=['Engineering & Technology','Business & Communications','Computing & IT','Health & Life Sciences','Art & Design'];
+const AV=['🦁','🐯','🦊','🐼','🦉','🐬','🦄','🐙'];
+const LB=['Débutant','Élémentaire','Pré-intermédiaire','Intermédiaire','Intermédiaire sup.','Avancé'];
+const NM='Aisyah,Hafiz,Mei Ling,Arjun,Nurul,Daniel,Siti,Wei Jie,Priya,Farid,Aina,Kevin,Zara,Amir,Chloe,Hakim,Lakshmi,Jason,Balqis,Omar,Sophie,Irfan,Yuna,Raj,Alia,Marcus,Dewi,Zack,Fatin,Ethan,Natasha,Syafiq,Grace,Tariq,Mira,Jun Hao,Elina,Hazim,Sara,Kai,Nadia,Liam'.split(',');
+const B=[`She ___ a student.|am|is|are|be|1
+I ___ from Malaysia.|is|are|am|be|2
+Opposite of “big”|small|tall|long|fast|0
+___ apple a day.|A|An|The|Two|1
+They ___ happy.|is|am|are|be|2
+What colour is the sky?|blue|green|red|black|0
+He ___ coffee every day.|drink|drinks|drinking|drank|1
+Plural of “book”|bookes|books|bookies|book|1
+“Hello” is a...|goodbye|greeting|thanks|sorry|1
+My ___ is Sara.|name|old|come|eat|0
+There ___ two chairs.|is|am|are|be|2
+I ___ to school by bus.|go|goes|going|gone|0
+Which is a fruit?|chair|mango|pen|desk|1
+How ___ are you?|age|old|years|big|1
+This is ___ book.|I|me|my|mine|2`,
+`I ___ TV yesterday.|watch|watched|watching|watches|1
+She is ___ than me.|tall|taller|tallest|most tall|1
+We ___ lunch now.|have|has|are having|had have|2
+I’m ___ of spiders.|afraid|scary|fear|frighten|0
+Past of “go”|goed|went|gone|going|1
+___ you like tea?|Do|Does|Are|Is|0
+There isn’t ___ milk.|some|any|many|a|1
+Synonym of “begin”|end|start|stop|finish|1
+He lives ___ Penang.|on|at|in|to|2
+How ___ students are in class?|much|many|more|lot|1
+She can ___ well.|sings|singing|sing|sang|2
+A place to borrow books|library|kitchen|garage|market|0
+I’m going ___ visit my uncle.|for|to|at|by|1
+Opposite of “cheap”|expensive|low|small|poor|0
+It’s ___ hot today.|very|much|many|more|0`,
+`If it rains, I ___ stay home.|will|would|am|did|0
+She has lived here ___ 2020.|for|since|from|during|1
+I ___ him for years.|know|knew|have known|am knowing|2
+The report ___ by the manager.|wrote|was written|is writing|has wrote|1
+“Deadline” means...|time limit|long road|dead end|holiday|0
+He asked me where I ___.|live|lived|am living|lives|1
+I look forward ___ you.|to meet|meeting|to meeting|meet|2
+“Advice” is...|countable|uncountable|plural|a verb|1
+She is good ___ math.|in|on|at|with|2
+We ___ to leave early yesterday.|have|had|must|has|1
+Synonym of “enormous”|tiny|huge|average|quiet|1
+I’d rather ___ at home.|stay|to stay|staying|stayed|0
+Neither Ali ___ Sam came.|or|nor|and|but|1
+He suggested ___ early.|to leave|leaving|leave|left|1
+The meeting was ___ because of rain.|called off|called out|called on|called up|0`,
+`If I ___ rich, I would travel.|am|was|were|be|2
+Despite ___ tired, he finished.|be|being|was|is|1
+She suggested that he ___ a doctor.|sees|see|saw|seeing|1
+“Reluctant” means...|eager|unwilling|rich|certain|1
+By next year, I ___ graduated.|will have|would|have|am|0
+The project, ___ was late, failed.|who|which|what|whom|1
+He denied ___ the window.|to break|breaking|break|broke|1
+Not only ___ late, but also rude.|he was|was he|he is|is he was|1
+Synonym of “mitigate”|worsen|reduce|ignore|create|1
+I wish I ___ more time.|have|had|will have|has|1
+The team ___ working on it since May.|is|has been|was|have been|1
+She is ___ honest person.|a|an|the|some|1
+“Feasible” means...|possible|funny|costly|famous|0
+He insisted ___ paying.|in|on|at|to|1
+Hardly ___ arrived when it rained.|had we|we had|have we|did we|0`,
+`Had I known, I ___ come.|will|would have|would|had|1
+“Ubiquitous” means...|rare|present everywhere|ancient|hidden|1
+The CEO, along with directors, ___ attending.|are|is|were|have|1
+Formal word for “get”|obtain|grab|snatch|nab|0
+“Ambiguous” means...|clear|open to interpretation|angry|boring|1
+Not until midnight ___ the work.|he finished|did he finish|he did finish|finished he|1
+It’s high time we ___.|leave|left|will leave|leaving|1
+Synonym of “scrutinise”|examine|ignore|praise|skip|0
+She spoke as if she ___ the answer.|knows|knew|know|known|1
+The ___ of evidence was convincing.|plenty|weight|bunch|load|1
+“Pragmatic” means...|practical|dreamy|lazy|loud|0
+He is said ___ left.|to have|having|has|have|0
+Such was his anger ___ he shouted.|which|that|as|what|1
+“Mitigating circumstances” reduce...|blame|speed|profit|noise|0
+I’d sooner you ___ it to anyone.|don’t tell|didn’t tell|won’t tell|not told|1`,
+`“Ephemeral” means...|lasting|short-lived|heavy|noisy|1
+Were it not for you, we ___ failed.|would have|will|had|did|0
+“Eloquent” means...|fluent and persuasive|silent|rude|slow|0
+Deliberately vague remarks are...|equivocal|explicit|candid|blunt|0
+Seldom ___ such talent.|I have seen|have I seen|I saw|saw I|1
+“Exacerbate” means...|improve|worsen|explain|avoid|1
+We shall ___ the decision.|abide by|abide to|abide at|abide of|0
+“Meticulous” means...|careless|very careful|quick|tired|1
+He ___ his words carefully, lest he offend.|chose|choose|had chosen|chosen|0
+“Ostensibly” means...|apparently|secretly|loudly|rarely|0
+Under no circumstances ___ the door.|you should open|should you open|you open|open you|1
+Strong disapproval is...|acclaim|opprobrium|indifference|zeal|1
+“Cogent” means...|convincing|confusing|cheap|cold|0
+It is imperative that she ___ on time.|arrives|arrive|arrived|arriving|1
+“Juxtapose” means...|place side by side|remove|hide|delay|0`];
+const CC=`The lecturer asked us to ___ our assignment by Friday.|submit|submitted|submits|submitting|0|2
+Where is the lab? — It’s ___ the library.|beside|between|during|since|0|1
+Can I ___ a book from the library?|borrow|lend|loan|rent|0|1
+Your internship application must ___ by Monday.|be received|receive|be receiving|received|0|3
+I’d like to ___ an appointment with my advisor.|do|make|take|have|1|2
+The seminar has been ___ due to illness.|called off|called out|called up|called in|0|4
+We need to ___ responsibilities fairly in the group project.|allocate|allow|alloy|locate|0|5
+Attendance is ___ for all tutorials.|mandatory|optional|rare|sudden|0|4
+Hi! Are you in my ___?|class|classy|classes|clash|0|1
+The panel will ___ your presentation on clarity.|assess|asses|assist|assure|0|5`;
+const WM='big>large>1;fast>quick>1;happy>glad>1;small>tiny>1;begin>start>2;buy>purchase>2;tired>exhausted>2;smart>clever>2;end>finish>2;huge>enormous>3;help>assist>3;choose>select>3;hard>difficult>3;angry>furious>3;enough>sufficient>4;reluctant>unwilling>4;mitigate>reduce>4;ambiguous>unclear>5;scrutinise>examine>5;ubiquitous>widespread>5;ephemeral>fleeting>6;meticulous>thorough>6;eloquent>articulate>6;cogent>convincing>6'.split(';').map(x=>x.split('>'));
+const SB='I am a student.|1;She likes coffee.|1;We went to the library yesterday.|2;He is taller than his brother.|2;If it rains we will stay home.|3;She has lived here since 2020.|3;The report was written by the manager.|3;Despite being tired he finished the task.|4;I wish I had more time to study.|4;Had I known I would have come.|5;Not until midnight did he finish the work.|5;Seldom have I seen such remarkable talent.|6;Under no circumstances should you open the door.|6'.split(';').map(x=>x.split('|'));
+const $=i=>document.getElementById(i),r=n=>Math.floor(Math.random()*n),pick=a=>a[r(a.length)],sh=a=>[...a].sort(()=>Math.random()-.5);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P1=s=>{let a=s.split('|');return{q:a[0],o:a.slice(1,5),a:+a[5],l:+a[6]||0}};
+const mix=x=>{let o=sh(x.o.map((t,i)=>[t,i==x.a]));return{q:x.q,o:o.map(a=>a[0]),a:o.findIndex(a=>a[1])}};
+let S;const K='inti_arena_v1';
+const def=()=>({me:null,P:[],rooms:[],q:{},set:{bots:true,freq:45,crowd:120},days:[],st:{c:0,t:0,w:0}});
+try{S=Object.assign(def(),JSON.parse(localStorage.getItem(K)))}catch(e){S=def()}
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const bank=l=>[...B[l-1].split('\n'),...(S.q[l]||[])].map(P1);
+let U={v:S.me?'play':'home',tab:'solo',adm:false,at:0,msg:'',on:0};let cnt=0;
+const mkBot=l=>({id:'b'+(++cnt)+Date.now(),name:pick(NM)+(r(2)?r(99):''),av:pick(AV),fac:pick(FAC),lvl:l||1+r(6),xp:r(3000),fl:r(15),on:true,bot:1});
+const room=(p,l)=>({id:'r'+(++cnt)+Date.now(),hid:p.id,hn:p.name,av:p.av,lvl:l,code:''+(1000+r(9000))});
+const rn=x=>(S.P.find(p=>p.id==x.hid)||{name:x.hn}).name;
+const msg=t=>{U.msg=t;setTimeout(()=>{U.msg='';rf()},3500)};
+function ensure(n){let L=S.me?S.me.lvl:1,b=S.P.filter(p=>p.bot);S.rooms=S.rooms.filter(x=>x.mine||S.P.some(p=>p.id==x.hid));
+ let k=S.rooms.filter(x=>x.lvl==L).length;
+ while(k<2&&b.length){S.rooms.push(room(pick(b),L));k++;if(n)msg('Un étudiant de ton niveau vient d’ouvrir une salle !')}
+ let g=0;while(S.rooms.length<5&&b.length&&g++<9)S.rooms.push(room(pick(b),1+r(6)))}
+function conn(){for(let i=0;i<2;i++)S.P.push(mkBot());let bs=S.P.filter(p=>p.bot),ex=bs.length-24;
+ if(ex>0){let rm=bs.slice(0,ex).map(p=>p.id);S.P=S.P.filter(p=>!rm.includes(p.id))}
+ while(S.P.filter(p=>p.bot).length<14)S.P.push(mkBot());U.on+=2;ensure();sv()}
+function rot(f){if(!S.set.bots&&!f)return;
+ S.P.filter(p=>p.bot).forEach(p=>{if(Math.random()<.4){p.name=pick(NM)+(r(2)?r(99):'');p.av=pick(AV);p.xp+=r(150);p.on=Math.random()<.85}});
+ S.rooms=S.rooms.filter(x=>x.mine||Math.random()>.35);ensure();sv();rf()}
+const D=d=>d.toLocaleDateString('sv');
+function streak(){let s=0,d=new Date();if(!S.days.includes(D(d)))d.setDate(d.getDate()-1);while(S.days.includes(D(d))){s++;d.setDate(d.getDate()-1)}return s}
+const gain=n=>{S.me.xp+=n;sv()};
+const all=()=>[S.me,...S.P].sort((a,b)=>b.xp-a.xp);
+const go=v=>{U.v=v;if(v=='play')ensure(1);ui();scrollTo(0,0)};
+const rf=()=>{if(['play','learn','rank','prof','home'].includes(U.v))ui()};
+const hd=()=>`<div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b px-3 py-2 text-sm"><div class="flex items-center gap-2 flex-wrap"><b class="text-[#C8102E] mr-auto cursor-pointer" onclick="go(S.me?'play':'home')">INTI Arena</b><span class="bg-emerald-50 text-emerald-700 rounded-full px-2 py-1">🟢 <span class="dot inline-block w-2 h-2 rounded-full bg-emerald-500"></span> <span id="on">${U.on}</span> étudiants INTI en ligne</span>${S.me?`<span>🔥${streak()}</span><span class="bg-red-50 text-[#C8102E] rounded px-2 font-bold">Niv ${S.me.lvl}</span><span class="text-amber-600 font-bold">${S.me.xp} XP</span><button onclick="go('prof')">${S.me.av}</button>`:''}</div>${S.me?`<div class="flex gap-2 mt-2">${[['play','🎮 Jouer'],['learn','📖 Leçons'],['rank','🏆 Top'],['prof','👤 Profil']].map(a=>`<button class="flex-1 rounded-lg py-1 ${U.v==a[0]?'bg-[#C8102E] text-white':'bg-slate-100'}" onclick="go('${a[0]}')">${a[1]}</button>`).join('')}</div>`:''}</div>`;
+const foot=()=>`<footer class="text-center text-xs text-slate-500 mt-8">INTI English Arena • Créé par Opleto Dekin · <a class="underline cursor-pointer" onclick="go('admin')">Admin</a></footer>`;
+const toast=()=>U.msg?`<div class="fixed bottom-16 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm rounded-full px-4 py-2 z-20 text-center">${U.msg}</div>`:'';
+const home=()=>`<div class="p-4 text-center space-y-4"><div class="text-6xl mt-8">🏆</div><h1 class="text-4xl font-black">INTI English <span class="text-[#C8102E]">Arena</span></h1><p class="text-slate-600">Entraîne ton anglais chaque jour, garde ta flamme allumée et défie les étudiants de Nilai, Subang, Penang et Sabah.</p><button class="b text-lg" onclick="startTest()">Évaluer mon niveau d’anglais (1 à 6)</button>${S.me?`<div><button class="underline text-sm" onclick="go('play')">Continuer en tant que ${esc(S.me.name)}</button></div>`:''}</div>`;
+function startTest(){U.t={i:0,s:0,qs:[1,2,3,4,5,6].flatMap(l=>sh(bank(l)).slice(0,2).map(mix))};go('test')}
+const test=()=>{let t=U.t,q=t.qs[t.i];return`<div class="p-4"><div class="c"><div class="text-xs text-slate-500">Test de placement • ${t.i+1}/12</div><div class="h-2 bg-slate-100 rounded my-2"><div class="h-2 bg-[#C8102E] rounded" style="width:${t.i/12*100}%"></div></div><h2 class="text-lg font-bold my-3">${esc(q.q)}</h2><div class="space-y-2">${q.o.map((o,i)=>`<button class="o" onclick="tA(${i})">${esc(o)}</button>`).join('')}</div></div></div>`};
+function tA(i){let t=U.t;if(i==t.qs[t.i].a)t.s++;t.i++;if(t.i>=12){U.lv=Math.min(6,Math.max(1,Math.ceil(t.s/2)));U.sa=0;U.sf=FAC[0];go('setup')}else ui()}
+const setup=()=>`<div class="p-4"><div class="c space-y-3 text-center"><div class="text-sm text-slate-500">Résultat du test</div><div class="text-5xl font-black text-[#C8102E]">Niveau ${U.lv}</div><div class="text-slate-600">${LB[U.lv-1]}</div><input class="w-full" maxlength="16" placeholder="Ton pseudo" value="${esc(U.pn||'')}" oninput="U.pn=this.value"><div class="flex flex-wrap justify-center gap-2">${AV.map((a,i)=>`<button class="text-3xl rounded-xl p-1 border-2 ${U.sa==i?'border-[#C8102E]':'border-transparent'}" onclick="U.sa=${i};ui()">${a}</button>`).join('')}</div><select class="w-full" onchange="U.sf=this.value">${FAC.map(f=>`<option ${U.sf==f?'selected':''}>${f}</option>`).join('')}</select><button class="b w-full" onclick="mk0()">Entrer dans l’Arena</button></div></div>`;
+function mk0(){let n=(U.pn||'').trim();if(!n){msg('Choisis un pseudo');return ui()}S.me={id:'me',name:n,av:AV[U.sa||0],fac:U.sf||FAC[0],lvl:U.lv,xp:0,on:true};conn();go('play')}
+const play=()=>`<div class="p-4 space-y-3"><div class="flex gap-2">${[['solo','Jeux Solo'],['multi','Multijoueur'],['arc','Arcade']].map(a=>`<button class="flex-1 rounded-xl py-2 font-bold ${U.tab==a[0]?'bg-amber-400':'bg-white border'}" onclick="U.tab='${a[0]}';ui()">${a[1]}</button>`).join('')}</div>`+(U.tab=='arc'?arc():U.tab=='solo'?[['wm','🔗','Word Match','Associe vite les synonymes'],['sb','🧩','Sentence Builder','Remets les mots dans l’ordre'],['cc','🎓','Campus Context','Le bon mot dans la vie du campus']].map(a=>`<div class="c flex items-center gap-3"><span class="text-3xl">${a[1]}</span><div class="flex-1"><b>${a[2]}</b><div class="text-xs text-slate-500">${a[3]} • 60 s • Niveau ${S.me.lvl}</div></div><button class="b" onclick="startG('${a[0]}')">Jouer</button></div>`).join(''):`<button class="b w-full" onclick="mkRoom()">+ Créer ma salle (code 4 chiffres)</button>`+S.rooms.map(x=>`<div class="c flex items-center gap-3 ${x.lvl==S.me.lvl?'border-2 border-emerald-400':''}"><span class="text-2xl">${x.av}</span><div class="flex-1"><b>${esc(x.mine?S.me.name:rn(x))}</b><div class="text-xs text-slate-500">Niveau ${x.lvl} • code ${x.code} • 7 questions</div></div>${x.mine?'<span class="text-xs">En attente…</span>':`<button class="b" onclick="join('${x.id}')">Rejoindre</button>`}</div>`).join(''))+`</div>`;
+function startG(k,L){U.g={k,L,end:Date.now()+60000,ok:0,n:0};nxt();go('game')}
+function nxt(){let g=U.g,L=g.L||S.me.lvl;
+ if(g.k=='wm'){let a=WM.filter(p=>Math.abs(p[2]-L)<=1),p=pick(a),o=sh([p[1],...sh(WM.filter(x=>x[1]!=p[1])).slice(0,3).map(x=>x[1])]);g.c={q:`Synonyme de « ${p[0]} » ?`,o,a:o.indexOf(p[1])}}
+ else if(g.k=='pr')g.c=mix(pick(bank(L)));else if(g.k=='cc'){let a=CC.split('\n').map(P1),b=a.filter(x=>Math.abs(x.l-L)<=2);g.c=mix(pick(b.length?b:a))}
+ else{let a=SB.filter(x=>Math.abs(x[1]-L)<=1),s=pick(a)[0],w=s.split(' ');g.c={s,w:sh(w),u:[]}}}
+const sbv=g=>{let c=g.c;return`<h2 class="font-bold my-3">Remets les mots dans l’ordre</h2><div class="min-h-12 border-2 border-dashed rounded-xl p-2 mb-3">${esc(c.u.map(i=>c.w[i]).join(' '))}</div><div class="flex flex-wrap gap-2">${c.w.map((w,i)=>c.u.includes(i)?'':`<button class="o !w-auto" onclick="sA(${i})">${esc(w)}</button>`).join('')}</div><button class="text-xs underline mt-3" onclick="U.g.c.u=[];ui()">Effacer</button>`};
+const game=()=>{let g=U.g,c=g.c;return`<div class="p-4"><div class="c"><div class="flex justify-between font-bold"><span>⏱ <span id="tm">${Math.max(0,Math.ceil((g.end-Date.now())/1000))}</span>s</span><span class="text-emerald-600">${g.ok} ✔</span><span>${g.f||''}</span></div>`+(g.k=='sb'?sbv(g):`<h2 class="font-bold my-3">${esc(c.q)}</h2><div class="space-y-2">${c.o.map((o,i)=>`<button class="o" onclick="gA(${i})">${esc(o)}</button>`).join('')}</div>`)+`</div></div>`};
+function gA(i){let g=U.g;g.n++;if(i==g.c.a){g.ok++;g.f='✅'}else g.f='❌';nxt();ui()}
+function sA(i){let g=U.g,c=g.c;c.u.push(i);if(c.u.length==c.w.length){g.n++;if(c.u.map(i=>c.w[i]).join(' ')==c.s){g.ok++;g.f='✅'}else g.f='❌';nxt()}ui()}
+function endG(){let g=U.g;U.g=null;S.st.c+=g.ok;S.st.t+=g.n;gain(g.ok*10);U.res={ok:g.ok,n:g.n,xp:g.ok*10};go('res')}
+const res=()=>`<div class="p-4 text-center"><div class="c space-y-2"><div class="text-5xl">🎯</div><h2 class="text-2xl font-black">${U.res.ok}/${U.res.n} corrects</h2><p class="text-emerald-600 font-bold">+${U.res.xp} XP</p><button class="b" onclick="go('play')">Continuer</button></div></div>`;
+const PA=[.4,.5,.6,.68,.75,.82];
+function startD(L,op){U.d={L,op,qs:sh(bank(L)).slice(0,7).map(mix),i:0,me:0,bot:0,ok:0,t:10,an:null,end:0};nq0();go('duel')}
+function nq0(){let d=U.d;d.t=10;d.an=null;d.bt=2+r(6);d.bd=0;d.bc=Math.random()<PA[d.L-1];d.bp=100+(10-d.bt)*10}
+function join(id){let x=S.rooms.find(a=>a.id==id);startD(x.lvl,{name:rn(x),av:x.av})}
+function mkRoom(){if(S.rooms.some(x=>x.mine))return;let c=''+(1000+r(9000));S.rooms.unshift({id:'m'+Date.now(),mine:1,code:c,lvl:S.me.lvl,av:S.me.av,hn:S.me.name});msg(`Salle créée • code ${c} — un adversaire arrive…`);ui();
+ setTimeout(()=>{S.rooms=S.rooms.filter(x=>!x.mine);let p=pick(S.P.filter(p=>p.bot)||[mkBot()]);if(U.v=='play')startD(S.me.lvl,{name:p.name,av:p.av});else ui()},3500)}
+function endQ(){let d=U.d;if(!d.bd){d.bd=1;if(d.bc)d.bot+=d.bp}ui();setTimeout(()=>{d.i++;if(d.i>=7){d.end=1;let w=d.me>d.bot;S.st.w+=w?1:0;S.st.c+=d.ok;S.st.t+=7;gain(w?150:50)}else nq0();ui()},1300)}
+function dA(i){let d=U.d;if(d.an!==null)return;d.an=i;if(i==d.qs[d.i].a){d.me+=100+d.t*10;d.ok++}endQ()}
+const duel=()=>{let d=U.d,bar=(n,s,c)=>`<div class="flex items-center gap-2 text-sm"><span class="w-24 truncate">${n}</span><div class="flex-1 h-4 bg-slate-100 rounded-full"><div class="h-4 rounded-full" style="width:${Math.min(100,s/14)}%;background:${c}"></div></div><b class="w-12 text-right">${s}</b></div>`,bars=`<div class="space-y-1 mb-3">${bar(esc(S.me.name),d.me,'#C8102E')}${bar(esc(d.op.name),d.bot,'#F59E0B')}</div>`;
+ if(d.end){let w=d.me>d.bot,L=[[S.me.av,S.me.name,d.me],[d.op.av,d.op.name,d.bot]].sort((a,b)=>b[2]-a[2]);return`<div class="p-4"><div class="c text-center">${bars}<h2 class="text-2xl font-black">${w?'🏆 Victoire !':d.me==d.bot?'Égalité':'Défaite'}</h2><div class="flex items-end justify-center gap-3 my-4">${L.map((a,i)=>`<div class="w-28"><div class="text-3xl">${a[0]}</div><div class="text-xs font-bold truncate">${esc(a[1])}</div><div class="rounded-t-xl text-white font-black pt-2 ${i?'bg-slate-400':'bg-amber-500'}" style="height:${i?60:90}px">${i+1}</div></div>`).join('')}</div><p class="text-emerald-600 font-bold">+${w?150:50} XP</p><button class="b mt-2" onclick="go('play')">Retour au lobby</button></div></div>`}
+ let q=d.qs[d.i];return`<div class="p-4"><div class="c">${bars}<div class="flex justify-between text-sm font-bold"><span>Question ${d.i+1}/7</span><span>⏱ <span id="dt">${d.t}</span>s</span></div><h2 class="font-bold my-3">${esc(q.q)}</h2><div class="space-y-2">${q.o.map((o,i)=>`<button class="o ${d.an!==null?(i==q.a?'ok':i==d.an?'ko':''):''}" onclick="dA(${i})">${esc(o)}</button>`).join('')}</div></div></div>`};
+const pod=a=>`<div class="flex items-end justify-center gap-2 my-4">${[1,0,2].map(i=>{let p=a[i];if(!p)return'';return`<div class="text-center w-24"><div class="text-3xl">${p.av}</div><div class="text-xs font-bold truncate">${esc(p.name)}</div><div class="text-[10px] text-slate-500">${esc(p.fac.split(' ')[0])} • N${p.lvl}</div><div class="text-[10px] text-slate-500">${p.xp} XP</div><div class="rounded-t-xl text-white font-black text-2xl pt-2" style="height:${[110,80,60][i]}px;background:${['#F59E0B','#94A3B8','#B45309'][i]}">${i+1}</div></div>`}).join('')}</div>`;
+const rank=()=>{let a=all(),fw=FAC.map(f=>[f,a.filter(p=>p.fac==f).reduce((s,p)=>s+p.xp,0)]).sort((x,y)=>y[1]-x[1]),m=fw[0][1]||1;
+ return`<div class="p-4 space-y-3"><div class="c">${pod(a)}</div><div class="c divide-y">${a.slice(0,30).map((p,i)=>`<div class="flex items-center gap-2 py-1.5 text-sm ${p.id=='me'?'bg-red-50 rounded':''}"><b class="w-6 text-center">${i+1}</b><span class="text-xl">${p.av}</span><div class="flex-1 min-w-0"><div class="truncate font-semibold">${esc(p.name)}${p.on?' <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>':''}${U.adm&&p.bot?' <span class="text-[10px] bg-slate-800 text-white rounded px-1">[BOT]</span>':''}</div><div class="text-[11px] text-slate-500 truncate">${esc(p.fac)} • N${p.lvl}</div></div><b class="text-amber-600">${p.xp}</b></div>`).join('')}</div><div class="c"><h3 class="font-bold mb-2">⚔️ Guerre des Facultés</h3>${fw.map((f,i)=>`<div class="mb-2 text-xs"><div class="flex justify-between"><span>${i?'':'👑 '}${f[0]}</span><b>${f[1]}</b></div><div class="h-3 bg-slate-100 rounded-full"><div class="h-3 rounded-full" style="width:${f[1]/m*100}%;background:${i?'#C8102E':'#F59E0B'}"></div></div></div>`).join('')}</div></div>`};
+function vd(){let k=D(new Date());if(!S.days.includes(k)){S.days.push(k);gain(20)}sv();ui()}
+const prof=()=>{let m=S.me,d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);let s=streak(),acc=S.st.t?Math.round(S.st.c/S.st.t*100):0,rk=all().findIndex(p=>p.id=='me')+1;
+ return`<div class="p-4 space-y-3"><div class="c bg-gradient-to-br from-[#C8102E] to-red-800 text-white" style="background:linear-gradient(135deg,#C8102E,#8f0b21)"><div class="text-xs opacity-80">INTI INTERNATIONAL UNIVERSITY • CARTE ÉTUDIANT</div><div class="flex items-center gap-3 mt-2"><span class="text-5xl">${m.av}</span><div><div class="text-xl font-black">${esc(m.name)}</div><div class="text-xs">${esc(m.fac)}</div><div class="text-xs">Niveau ${m.lvl} • ${LB[m.lvl-1]}</div></div></div><div class="h-2 bg-white/30 rounded-full mt-3"><div class="h-2 bg-amber-400 rounded-full" style="width:${m.xp%500/5}%"></div></div><div class="text-xs mt-1">${m.xp} XP • ${500-m.xp%500} XP avant le prochain palier</div></div><div class="c"><div class="flex justify-between items-center mb-2"><b>🔥 Série : ${s} jour${s>1?'s':''}</b><button class="b text-sm" onclick="vd()">Valider ma journée</button></div><div class="grid grid-cols-7 gap-1">${[...Array(7)].map((_,i)=>{let x=new Date(d);x.setDate(d.getDate()+i);return`<div class="text-center"><div class="text-xs">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'][i]}</div><div class="text-2xl ${S.days.includes(D(x))?'':'grayscale opacity-30'}">🔥</div></div>`}).join('')}</div></div><div class="grid grid-cols-3 gap-2 text-center"><div class="c"><b class="text-xl">${acc}%</b><div class="text-xs">Précision</div></div><div class="c"><b class="text-xl">${S.st.w}</b><div class="text-xs">Duels gagnés</div></div><div class="c"><b class="text-xl">#${rk}</b><div class="text-xs">Rang</div></div></div><div class="c"><b>Badges</b><div class="grid grid-cols-3 gap-2 mt-2 text-center text-xs">${[['Premier Pas','👣',S.st.t>0||S.days.length>0],['Flamme 7 Jours','🔥',s>=7],['Champion du Campus','👑',rk==1]].map(b=>`<div class="${b[2]?'':'grayscale opacity-40'}"><div class="text-3xl">${b[1]}</div>${b[0]}</div>`).join('')}</div></div></div>`};
+const gp=id=>id=='me'?S.me:S.P.find(p=>p.id==id);
+const ax=(id,n)=>{gp(id).xp=Math.max(0,gp(id).xp+n);sv();ui()},axs=(id,v)=>{gp(id).xp=Math.max(0,+v||0);sv();ui()},al=(id,v)=>{gp(id).lvl=+v;ensure();sv();ui()},af=(id,v)=>{gp(id).fl=+v||0;sv();ui()},ad=id=>{S.P=S.P.filter(p=>p.id!=id);sv();ui()};
+const g_=i=>$(i).value;
+const addP=()=>{S.P.push({id:'f'+Date.now(),name:g_('pn')||'Student',av:g_('pa'),fac:g_('pf'),lvl:+g_('pl'),xp:+g_('px')||0,fl:+g_('pk')||0,on:g_('po')=='1',fake:1});sv();ui()};
+const gen=()=>{for(let i=0;i<5;i++)S.P.push({...mkBot(),bot:0,fake:1,id:'f'+Date.now()+i});sv();ui()};
+const addQ=()=>{if(!g_('qq')||[0,1,2,3].some(i=>!g_('qo'+i))){msg('Remplis tous les champs');return ui()}let l=+g_('ql');(S.q[l]=S.q[l]||[]).push([g_('qq'),g_('qo0'),g_('qo1'),g_('qo2'),g_('qo3'),g_('qa')].join('|'));sv();msg('Question ajoutée ✔');ui()};
+const AH='fc8deaacb160600f2deeedab96a3d96ead997cbffe902abbf2be24bc71394e3e';
+const lg=async()=>{try{let e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(g_('pw')),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('inti-arena-ope'),iterations:150000},k,256),h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');if(h==AH){U.adm=true;ui()}else msg('Mot de passe incorrect')}catch(x){msg('Connexion impossible')}};
+const sel=(id,a,v)=>`<select id="${id}">${a.map((x,i)=>`<option value="${Array.isArray(x)?x[0]:i}" ${(Array.isArray(x)?x[0]:i)==v?'selected':''}>${Array.isArray(x)?x[1]:x}</option>`).join('')}</select>`;
+const LV=[1,2,3,4,5,6].map(x=>[x,'Niveau '+x]);
+const admin=()=>{if(!U.adm)return`<div class="p-4"><div class="c space-y-3 text-center"><h2 class="font-black text-xl">Accès Admin</h2><input id="pw" type="password" placeholder="Mot de passe" class="w-full"><button class="b w-full" onclick="lg()">Connexion</button></div></div>`;
+ let t=U.at,h=`<div class="p-4 space-y-3"><div class="flex gap-1 overflow-x-auto text-xs">${['🤖 Bots','🧪 Profils','📊 Scores','👥 Affluence','❓ Questions'].map((a,i)=>`<button class="shrink-0 rounded-lg px-3 py-2 ${t==i?'bg-[#C8102E] text-white':'bg-white border'}" onclick="U.at=${i};ui()">${a}</button>`).join('')}</div><div class="c space-y-3 text-sm">`;
+ if(t==0)h+=`<label class="flex gap-2 items-center"><input type="checkbox" ${S.set.bots?'checked':''} onchange="S.set.bots=this.checked;sv()"> Bots actifs (décocher = pause)</label><div>Rotation : <select onchange="S.set.freq=+this.value;sv()">${[[30,'30 s'],[45,'45 s'],[60,'1 min'],[300,'5 min']].map(a=>`<option value="${a[0]}" ${S.set.freq==a[0]?'selected':''}>${a[1]}</option>`).join('')}</select></div><button class="b" onclick="rot(1);ui()">Forcer un changement de noms/salles maintenant</button><div class="text-xs text-slate-500">${S.P.filter(p=>p.bot).length} bots • ${S.rooms.length} salles</div>`;
+ if(t==1)h+=`<div class="grid grid-cols-2 gap-2"><input id="pn" placeholder="Pseudo">${sel('pa',AV,0)}${sel('pf',FAC.map(f=>[f,f]),FAC[0])}${sel('pl',LV,1)}<input id="px" type="number" placeholder="XP"><input id="pk" type="number" placeholder="Flammes">${sel('po',[[1,'En ligne : Oui'],[0,'En ligne : Non']],1)}</div><button class="b" onclick="addP()">Créer le profil</button> <button class="b !bg-amber-500" onclick="gen()">+ Générer 5 profils réalistes en 1 clic</button>`;
+ if(t==2)h+=`<div class="overflow-x-auto"><table class="w-full text-xs"><tr class="text-left"><th>Joueur</th><th>XP</th><th>Actions</th><th>Niv</th><th>🔥</th><th></th></tr>${all().map(p=>`<tr class="border-t"><td class="py-1">${p.av} ${esc(p.name)} <b>${p.bot?'[BOT]':p.fake?'[FAKE]':p.id=='me'?'(toi)':''}</b></td><td>${p.xp}</td><td class="whitespace-nowrap"><button onclick="ax('${p.id}',100)">+100</button> <button onclick="ax('${p.id}',500)">+500</button> <button onclick="ax('${p.id}',-100)">-100</button> <input type="number" style="width:64px" placeholder="XP" onchange="axs('${p.id}',this.value)"></td><td><select onchange="al('${p.id}',this.value)">${[1,2,3,4,5,6].map(l=>`<option ${p.lvl==l?'selected':''}>${l}</option>`).join('')}</select></td><td>${p.id=='me'?'':`<input type="number" style="width:50px" value="${p.fl||0}" onchange="af('${p.id}',this.value)">`}</td><td>${p.id=='me'?'':`<button onclick="ad('${p.id}')">🚫</button>`}</td></tr>`).join('')}</table></div>`;
+ if(t==3)h+=`<div>Étudiants « en ligne » de base : <b>${S.set.crowd}</b></div><input type="range" min="0" max="500" value="${S.set.crowd}" class="w-full" oninput="S.set.crowd=+this.value;U.on=S.set.crowd+r(15);this.previousElementSibling.querySelector('b').textContent=S.set.crowd;sv()">`;
+ if(t==4)h+=`${sel('ql',LV,1)}<input id="qq" class="w-full" placeholder="Énoncé"><div class="grid grid-cols-2 gap-2">${[0,1,2,3].map(i=>`<input id="qo${i}" placeholder="Choix ${i+1}">`).join('')}</div>${sel('qa',['Bonne : choix 1','Bonne : choix 2','Bonne : choix 3','Bonne : choix 4'],0)}<button class="b" onclick="addQ()">Ajouter</button><div class="text-xs text-slate-500">${[1,2,3,4,5,6].map(l=>bank(l).length).join(' / ')} questions par niveau</div>`;
+ return h+`</div><button class="text-xs underline" onclick="U.adm=false;go('home')">Se déconnecter</button></div>`};
+const LS=[
+`Verbe be : am / is / are::I am · you are · he/she/it is · we/they are.\nEx : I am a student. She is happy. They are friends.|Present simple::Pour les habitudes : verbe de base, +s avec he/she/it. Négation : do/does not.\nEx : I drink tea. He drinks coffee.`,
+`Past simple::Action terminée : verbe+ed (watched) ou irrégulier (go → went). Question : Did you…?\nEx : I watched TV. She went home.|Comparatifs::Adjectif court : +er (tall → taller). Adjectif long : more + adjectif.\nEx : She is taller than me. It is more expensive.`,
+`First conditional::If + présent, will + verbe : une situation réelle possible.\nEx : If it rains, I will stay home.|Present perfect::have/has + participe passé. for = durée, since = point de départ.\nEx : I have known him for years. She has lived here since 2020.`,
+`Second conditional et wish::If + prétérit, would + verbe : situation imaginaire.\nEx : If I were rich, I would travel. I wish I had more time.|Gérondif ou infinitif::Après deny, suggest, insist on : verbe en -ing.\nEx : He denied breaking it. She suggested leaving.`,
+`Inversion::Après Not until, Hardly, Seldom : on inverse auxiliaire et sujet.\nEx : Not until midnight did he finish. Seldom have I seen this.|Third conditional::If + past perfect, would have + participe passé : regret sur le passé.\nEx : Had I known, I would have come.`,
+`Subjonctif formel::Après imperative, essential, suggest : verbe de base.\nEx : It is imperative that she arrive on time.|Vocabulaire avancé::ephemeral = short-lived · exacerbate = worsen · meticulous = very careful · cogent = convincing · juxtapose = place side by side.`];
+const learn=()=>{let L=U.ll||S.me.lvl;return`<div class="p-4 space-y-3"><div class="flex gap-1">${[1,2,3,4,5,6].map(l=>`<button class="flex-1 rounded-lg py-2 font-bold ${l==L?'bg-[#C8102E] text-white':'bg-white border'}" onclick="U.ll=${l};ui()">${l}</button>`).join('')}</div><div class="text-sm text-slate-500">Niveau ${L} • ${LB[L-1]}</div>${LS[L-1].split('|').map(x=>{let a=x.split('::');return`<div class="c"><b>${a[0]}</b><p class="text-sm mt-1 whitespace-pre-line">${a[1]}</p></div>`}).join('')}<button class="b w-full" onclick="startG('pr',${L})">Pratiquer le niveau ${L} (60 s)</button></div>`};
+const MG={wk:['🔥','Chasse aux flammes','Tape les flammes (20 s)'],mm:['🧠','Memory','Trouve les 6 paires'],nr:['🔢','Number Rush','Tape de 1 à 12 le plus vite']};
+const arc=()=>Object.keys(MG).map(k=>`<div class="c flex items-center gap-3"><span class="text-3xl">${MG[k][0]}</span><div class="flex-1"><b>${MG[k][1]}</b><div class="text-xs text-slate-500">${MG[k][2]} • duel contre un étudiant</div></div><button class="b" onclick="startM('${k}')">Défier</button></div>`).join('');
+function startM(k){let e=[...'🦁🐯🦊🐼🦉🐬'];U.m={k,p:pick(S.P.filter(p=>p.bot)),t0:Date.now(),bot:k=='wk'?90+r(90):40+r(70),sc:0,o:[],d:[],mv:0,nx:1,pos:-1,end:Date.now()+20000,lock:0,cs:sh([...e,...e]),ns:sh([1,2,3,4,5,6,7,8,9,10,11,12])};go('mg')}
+function endM(p){let m=U.m;if(m.fin)return;m.sc=p;m.fin=1;let w=p>m.bot;S.st.w+=w?1:0;gain(w?80:20);ui()}
+const secs=m=>Math.round((Date.now()-m.t0)/1000);
+function wkH(i){let m=U.m;if(m.pos==i){m.sc+=10;m.pos=-1;$('c'+i).innerHTML='';$('ms').textContent=m.sc}}
+function mmH(i){let m=U.m;if(m.lock||m.o.includes(i)||m.d.includes(i))return;m.o.push(i);if(m.o.length==2){m.mv++;let[a,b]=m.o;if(m.cs[a]==m.cs[b]){m.d.push(a,b);m.o=[];if(m.d.length==12)return endM(Math.max(0,150-secs(m)*2-m.mv*3))}else{m.lock=1;ui();return setTimeout(()=>{m.o=[];m.lock=0;ui()},700)}}ui()}
+function nrH(n,el){let m=U.m;if(n==m.nx){m.nx++;if(m.nx>12)return endM(Math.max(0,150-secs(m)*8));ui()}else{el.classList.add('sk');setTimeout(()=>el.classList.remove('sk'),300)}}
+const mg=()=>{let m=U.m,w=m.sc>m.bot,h=`<div class="p-4"><div class="c"><div class="flex justify-between text-sm font-bold mb-2"><span>${S.me.av} ${esc(S.me.name)}</span><span>⚔️</span><span>${m.p.av} ${esc(m.p.name)}</span></div>`;
+ if(m.fin)return h+`<div class="text-center my-3 space-y-2"><h2 class="text-2xl font-black">${w?'🏆 Victoire !':'Défaite'}</h2><div class="text-xl">${m.sc} pts vs ${m.bot} pts</div><div class="text-emerald-600 font-bold">+${w?80:20} XP</div><button class="b" onclick="startM('${m.k}')">Revanche</button> <button class="underline text-sm" onclick="go('play')">Retour</button></div></div></div>`;
+ if(m.k=='wk')return h+`<div class="text-center font-bold my-2">⏱ <span id="mt">20</span>s • <span id="ms">0</span> pts</div><div class="grid grid-cols-3 gap-2">${[...Array(9)].map((_,i)=>`<button id="c${i}" class="cl" onclick="wkH(${i})"></button>`).join('')}</div></div></div>`;
+ if(m.k=='mm')return h+`<div class="grid grid-cols-4 gap-2">${m.cs.map((e,i)=>`<button class="cl" onclick="mmH(${i})">${m.o.includes(i)||m.d.includes(i)?`<span class="pop">${e}</span>`:'❓'}</button>`).join('')}</div></div></div>`;
+ return h+`<div class="text-center text-sm mb-2">Tape 1 → 12 dans l’ordre</div><div class="grid grid-cols-4 gap-2">${m.ns.map(n=>`<button class="cl ${n<m.nx?'opacity-20':''}" onclick="nrH(${n},this)">${n}</button>`).join('')}</div></div></div>`};
+let mt=0;setInterval(()=>{let m=U.m;if(U.v!='mg'||!m||m.fin||m.k!='wk')return;mt++;let t=Math.max(0,Math.ceil((m.end-Date.now())/1000));if($('mt'))$('mt').textContent=t;if(t<=0)return endM(m.sc);if(mt%2==0){m.pos=r(9);for(let i=0;i<9;i++)$('c'+i).innerHTML=i==m.pos?'<span class="pop">🔥</span>':''}},350);
+const V={home,test,setup,play,learn,mg,rank,prof,game,duel,res,admin};
+function ui(){if(!S.me&&['play','learn','mg','rank','prof','game','duel','res'].includes(U.v))U.v='home';app.innerHTML=hd()+V[U.v]()+foot()+toast()}
+let tk=0;setInterval(()=>{tk++;let g=U.g;
+ if(g){let t=Math.max(0,Math.ceil((g.end-Date.now())/1000)),e=$('tm');if(e)e.textContent=t;if(t<=0)endG()}
+ let d=U.d;if(U.v=='duel'&&d&&!d.end&&d.an===null){d.t--;if(!d.bd&&10-d.t>=d.bt){d.bd=1;if(d.bc)d.bot+=d.bp;ui()}if(d.t<=0){d.an=-1;endQ()}else{let e=$('dt');if(e)e.textContent=d.t}}
+ if(tk%6==0){U.on=Math.max(1,S.set.crowd+r(21)-10);let e=$('on');if(e)e.textContent=U.on}
+ if(tk%S.set.freq==0)rot()},1000);
+U.on=S.set.crowd+r(15);conn();ui();
+</script></body></html>
